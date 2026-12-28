@@ -12,7 +12,9 @@ import re
 import shutil
 from html.parser import HTMLParser
 
-VERSION = "1.3.1"
+from schools import schools_body
+
+VERSION = "1.4.0"
 # Sub-folder the site is served from: "" on www.gufino.com, "/gufino-website" on tnabo.github.io.
 # Set automatically by the deploy workflow from GitHub Pages' own configuration.
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
@@ -156,6 +158,7 @@ for entry in catalog["products"]:
 
 # ---------------------------------------------------------------- layout
 NAV = [("/pages/about-us/", "About Us"), ("/collections/all/", "Interactive Toys"),
+       ("/pages/schools/", "Schools"),
        ("/pages/bilingual-resources/", "Free Resources"), ("/pages/collab/", "Collaborators"),
        ("/pages/contact/", "Contact")]
 
@@ -238,6 +241,7 @@ def layout(url, title, description, body, image=None, extra_head="", canonical=T
     <div>
       <h3>Company</h3>
       <a href="/pages/about-us/">About Us</a>
+      <a href="/pages/schools/">Schools</a>
       <a href="/pages/contact/">Contact Us</a>
       <a href="/pages/faqs/">FAQs</a>
       <a href="/pages/collab/">Collaborators</a>
@@ -484,6 +488,12 @@ def build_pages():
     simple_page("/pages/faqs/", "Frequently Asked Questions", "Shipping, warranty and refund answers from Gufino.", inner, kicker="FAQs")
 
 
+def build_schools():
+    write(page_path("/pages/schools/"), layout("/pages/schools/", "Bilingual Workbooks and Posters for Schools",
+        "Talking Spanish-English workbooks and posters for PreK and kindergarten classrooms. School quotes, purchase orders accepted.",
+        schools_body(SITE.get("schools_email", SITE["email"])), image="/images/products/bilingual-learning-word-e-book/8.jpg"))
+
+
 def build_policies():
     for pol in catalog["policies"]:
         src = os.path.join(DATA, "policies", pol["handle"] + ".html")
@@ -512,7 +522,7 @@ def build_misc():
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     urls = ["/", "/collections/all/"] + [f"/collections/{c['handle']}/" for c in catalog["collections"]] + \
         [f"/products/{p['handle']}/" for p in PRODUCTS] + \
-        [f"/pages/{x}/" for x in ("about-us", "bilingual-resources", "collab", "contact", "faqs")] + \
+        [f"/pages/{x}/" for x in ("about-us", "bilingual-resources", "collab", "contact", "faqs", "schools")] + \
         [f"/policies/{p['handle']}/" for p in catalog["policies"]]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
@@ -526,6 +536,7 @@ def main():
     build_collections()
     build_products()
     build_pages()
+    build_schools()
     build_policies()
     build_redirects()
     build_misc()

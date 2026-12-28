@@ -270,3 +270,28 @@ p{margin:0 0 1em}
   .footer-grid>div:first-child{grid-column:1/-1}
   .footer-base{margin-top:24px}
 }
+
+/* ---------- schools page ---------- */
+.school-hero-img{border-radius:var(--r);box-shadow:var(--shadow);background:#fff;width:100%;max-width:500px;justify-self:center}
+.pack-grid{grid-template-columns:repeat(4,1fr)}
+.pack-grid .pack-title{height:auto;font-size:1.15rem;margin:.35em 0 .4em}
+.pack-text{color:var(--muted);font-size:.95rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps li{counter-increment:s;border-top:3px solid var(--teal);padding-top:14px}
+.steps strong{display:block;font-family:var(--head);font-weight:600;font-size:1.15rem}
+.steps strong::before{content:counter(s) ". "}
+.steps span{color:var(--muted)}
+.quote-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.quote-form label{font-weight:700;display:flex;flex-direction:column;gap:6px}
+.quote-form .full{grid-column:1/-1;justify-content:center}
+.quote-form .check{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+.quote-form input:not([type=checkbox]),.quote-form select,.quote-form textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid #b9cbd2;border-radius:10px;padding:.6em .8em;width:100%}
+.quote-form input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal-d)}
+.quote-form :focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.quote-form .note{margin:0}
+#quote,#packs{scroll-margin-top:76px}
+@media (max-width:1000px){.pack-grid,.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:800px){.quote-wrap{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){.pack-grid,.steps,.quote-form{grid-template-columns:1fr}.quote-form{padding:18px}.school-hero .btn-lg{width:100%;justify-content:center}}
+@media (max-width:800px){.hero-grid.school-hero{padding-top:32px;padding-bottom:36px}}
